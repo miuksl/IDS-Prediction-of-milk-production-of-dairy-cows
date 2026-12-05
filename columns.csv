@@ -1,0 +1,30 @@
+column,origin,role,definition,dtype,missing_share,missing_share_day0
+id,Collected,identifier,cow ID,int64,0.0,0.0
+lact_id,Derived,identifier,id * 100 + parity: the key of one lactation,int64,0.0,0.0
+herd_id,Collected,identifier,herd ID,int64,0.0,0.0
+calving_date,Collected,identifier,"the start of the lactation, DIM 0",datetime64[us],0.0,0.0
+parity,Collected,feature,lactation number,int64,0.0,0.0
+breed,Collected,feature,"breed (EHF, EPK, ...)",category,0.0,0.0
+age_at_calving_mo,Derived,feature,age at calving in months,int64,0.0,0.0
+calving_season,Derived,feature,season of calving (ordered categorical),category,0.0,0.0
+calving_month,Derived,feature,month of calving,int32,0.0,0.0
+has_prev_lact,Derived,feature,1 if a previous lactation exists,int64,0.0,0.0
+prev_calving_interval,Derived,feature,days between current calving and the calving prior to it,Int64,0.3547,0.3388
+prev_dry_days,Derived,feature,the dry period before this calving,Int64,0.3547,0.3388
+prev_milk_305,Collected,feature,the previous lactation's official 305-day milk yield (kg),Int64,0.3548,0.3389
+prev_fat_305,Collected,feature,the previous lactation's 305-day fat yield (kg),float64,0.3548,0.3389
+prev_protein_305,Collected,feature,the previous lactation's 305-day protein yield (kg),float64,0.3548,0.3389
+prev_peak_milk,Derived,feature,the previous lactation's highest test-day yield (kg),float64,0.4489,0.432
+herd_avg_milk_305,Derived,feature,"other cows' 305-day yields in the herd, 365 d before calving (kg)",float64,0.113,0.1094
+herd_avg_fat_pct,Derived,feature,"the herd's milk-weighted fat %, 365 d before calving",float64,0.0085,0.0083
+herd_avg_protein_pct,Derived,feature,"the herd's milk-weighted protein %, 365 d before calving",float64,0.0085,0.0083
+herd_n_milking_cows,Derived,feature,the herd's calvings in the 305 days before calving,Int64,0.0,0.0
+herd_avg_parity,Derived,feature,the mean parity of those calvings (capped at 5),float64,0.0014,0.0013
+herd_n_cows_total,Collected,feature,the herd's cows with >= 1 calving at the calving date,Int64,0.0,0.0
+spav,Collected,feature,"relative milk breeding value, latest evaluation before calving",Int64,0.6341,0.6204
+spav_reliability,Collected,feature,the reliability of that breeding value,float64,0.6341,0.6204
+has_ebv,Derived,feature,does the lactation have a breeding value (structural missingness),int64,0.0,0.0
+target_milk_305_kg,Derived,target,305-day cumulative milk (kg): cum_milk_kg at interval 10 of the ICAR test interval method curve,float64,,
+target_fat_305_kg,Derived,target,305-day cumulative fat (kg): cum_fat_kg at interval 10 of the ICAR test interval method curve,float64,,
+target_protein_305_kg,Derived,target,305-day cumulative protein (kg): cum_protein_kg at interval 10 of the ICAR test interval method curve,float64,,
+calving_year,Derived,identifier,calendar year of calving_date; the train/test split is defined on it,int32,,
