@@ -1,0 +1,13 @@
+# EPJ raw data (cannot share)
+*.parquet
+*.csv.gz
+train.csv
+test.csv
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
